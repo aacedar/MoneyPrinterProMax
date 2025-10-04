@@ -1,0 +1,79 @@
+log_level: DEBUG
+listen_host: 0.0.0.0
+listen_port: 8080
+project_name: MoneyPrinterProMax
+project_description: "<a href='https://github.com/harry0703/MoneyPrinterProMax'>https://github.com/harry0703/MoneyPrinterProMax</a>"
+project_version: 1.2.6
+
+app:
+  enable_redis: false
+  redis_host: localhost
+  redis_port: 6379
+  redis_db: 0
+  redis_password: ""
+  max_concurrent_tasks: 5
+  subtitle_provider: edge
+  endpoint: ""
+
+  # LLM provider unified settings
+  llm_provider: openai
+  openai_api_key: ""
+  openai_model_name: gpt-4o-mini
+  openai_base_url: https://api.openai.com/v1
+
+  azure_api_key: ""
+  azure_model_name: gpt-4o-mini
+  azure_base_url: ""
+  azure_api_version: 2024-02-15-preview
+
+  moonshot_api_key: ""
+  moonshot_model_name: moonshot-v1-8k
+
+  deepseek_api_key: ""
+  deepseek_model_name: deepseek-chat
+  deepseek_base_url: https://api.deepseek.com
+
+  ollama_model_name: llama3
+  ollama_base_url: http://localhost:11434/v1
+
+  qwen_api_key: ""
+  qwen_model_name: qwen2.5
+
+  gemini_api_key: ""
+  gemini_model_name: gemini-1.5-flash
+
+  cloudflare_api_key: ""
+  cloudflare_model_name: @cf/meta/llama-3-8b-instruct
+  cloudflare_account_id: ""
+
+  ernie_api_key: ""
+  ernie_secret_key: ""
+  ernie_base_url: https://aip.baidubce.com/rpc/2.0/ai_custom/v1/wenxinworkshop/chat/ernie-3.5
+
+  g4f_model_name: gpt-3.5-turbo-16k-0613
+
+  pollinations_base_url: https://text.pollinations.ai/openai
+  pollinations_model_name: openai-fast
+  pollinations_private: false
+  pollinations_referrer: ""
+
+whisper:
+  model_size: large-v3
+  device: cpu
+  compute_type: int8
+
+proxy:
+  http_proxy: ""
+  https_proxy: ""
+
+azure:
+  speech_key: ""
+  speech_region: ""
+
+siliconflow:
+  api_key: ""
+
+ui:
+  hide_log: false
+
+
