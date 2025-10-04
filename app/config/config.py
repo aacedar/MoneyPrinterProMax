@@ -7,23 +7,26 @@ import yaml
 from loguru import logger
 
 root_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
-config_yaml_file = f"{root_dir}/config.yaml"
+config_yaml_file = os.path.join(root_dir, "config.yaml")
 
 
 def load_config():
 
+    # 防御：若错误地创建为目录，清理
     if os.path.isdir(config_yaml_file):
         shutil.rmtree(config_yaml_file)
 
     try:
-        # 优先加载 YAML；若不存在则 fallback 到 TOML；两者都不存在则从 example 复制
         if os.path.isfile(config_yaml_file):
             logger.info(f"load config from yaml: {config_yaml_file}")
             with open(config_yaml_file, "r", encoding="utf-8") as fp:
-                return yaml.safe_load(fp) or {}
+                data = yaml.safe_load(fp)
+                if isinstance(data, dict):
+                    return data
+                else:
+                    logger.warning("yaml loaded but result is not a dict, fallback to toml")
     except Exception as e:
-        logger.warning(f"load config failed: {str(e)}, try to load as utf-8-sig")
-        ValueError(f"load config failed: {str(e)}")
+        logger.warning(f"load yaml failed: {str(e)}; fallback to toml")
 
 
 def save_config():
@@ -39,9 +42,6 @@ def save_config():
         with open(config_yaml_file, "w", encoding="utf-8") as f:
             yaml.safe_dump(_cfg, f, allow_unicode=True, sort_keys=False)
         return
-
-    with open(config_file, "w", encoding="utf-8") as f:
-        f.write(toml.dumps(_cfg))
 
 
 _cfg = load_config()
@@ -65,9 +65,9 @@ listen_port = _cfg.get("listen_port", 8080)
 project_name = _cfg.get("project_name", "MoneyPrinterProMax")
 project_description = _cfg.get(
     "project_description",
-    "<a href='https://github.com/harry0703/MoneyPrinterProMax'>https://github.com/harry0703/MoneyPrinterProMax</a>",
+    "<a href='https://github.com/aacedar/MoneyPrinterProMax'>https://github.com/aacedar/MoneyPrinterProMax</a>",
 )
-project_version = _cfg.get("project_version", "1.2.6")
+project_version = _cfg.get("project_version", "1.0.0")
 reload_debug = False
 
 imagemagick_path = app.get("imagemagick_path", "")
